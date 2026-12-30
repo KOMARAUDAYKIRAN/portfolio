@@ -88,11 +88,11 @@ choices('#layers',layers.map(x=>x[0]),i=>$('#example').textContent=layers[i].sli
 // Illustrations are generated geometry. Case study content is local and reviewed.
 const projects=[
  ['NovaCRM','CRM · C# · React · PostgreSQL','NovaCRM','Sales and support teams need a shared history for each customer.','I linked contacts, opportunities and support tickets inside a workspace. A read-only Dataverse preview lets an authorized member inspect a small sample without giving the integration write access.','React + TypeScript → ASP.NET Core → PostgreSQL','Full CRM features run locally. The optional preview needs a configured development environment.','#62afff'],
- ['Employee Management API','.NET 8 · C# · EF Core','Employee_Management_System_MP2','HR staff need to search records while limiting who can change them.','The API checks JWTs, restricts writes to Admin and handles filtering and pagination on the server. A duplicate email on create returns a conflict.','Controller → EmployeeService → Repository → SQL Server','Try the role comparison in the playground. The simulation uses a single fictional employee.','#ac86ff'],
+ ['Employee Management API','.NET 8 · C# · EF Core','Employee_Management_System_MP2/tree/live','HR staff need to search records while limiting who can change them.','The API checks JWTs, restricts writes to Admin and handles filtering and pagination on the server. A duplicate email on create returns a conflict.','Controller → EmployeeService → Repository → SQL Server','The public demo stores sample accounts and records in your browser. Run the .NET API separately.','#ac86ff'],
  ['AgriGro','Java · Spring Boot · MySQL','E-commerce-AgriGro-Website-Project','An agricultural storefront needs a public catalog and a separate path for administrative operations.','The customer gateway routes storefront requests to Spring Boot. The deployment design keeps admin access separate. An opt-in seed adds eight products to an empty demo catalog.','Storefront → Customer gateway → Spring Boot → MySQL','The sample catalog is for testing. This case study makes no live checkout claim.','#4ce0b0'],
  ['IT Incident Auto-Triage','Python · Regex · HTML','Batch7_UdayKiranKomara_IT_IncidentAutoTriageTracker','A support queue mixes network failures, security reports and application errors.','Regex rules classify JSON incidents by type and severity. An HTML report groups the results and displays mock ServiceNow, Jira and Azure Boards tickets.','JSON → Classifier → Mock tickets → HTML report','Keyword rules are easy to inspect but can miss context. Try the simplified classifier in the playground.','#ffb36f'],
  ['Employee dashboard','JavaScript · Bootstrap · jQuery','UdayKiranKomara_.NetFSD_upGrad_B4_Python/tree/main/Batch7_UdayKiranKomara_EmployeeManagementSystem','An HR team needs to find and update a record without scanning a long list.','The interface combines search, filters and sorting with create, edit and delete actions. Dashboard totals give a summary of the employee list.','Bootstrap views → JavaScript services → Employee records','This training frontend is presented separately from the .NET API.','#6adceb'],
- ['Weather forecast','JavaScript · OpenWeatherMap','Weather_Forecast_Web_Application','Travelers need a quick comparison of current weather and the next five days.','A city search requests weather data asynchronously. The responsive view separates current temperature, humidity and wind from the daily forecast.','City input → Weather API → Forecast cards','Live readings depend on the external weather provider.','#f494d9']
+ ['Weather forecast','JavaScript · Open-Meteo','Weather_Forecast_Web_Application','Travelers need a quick comparison of current weather and the next five days.','A city search requests weather data asynchronously. The responsive view separates current temperature, humidity and wind from the daily forecast.','City input → Weather API → Forecast cards','Live readings depend on the external weather provider.','#f494d9']
 ]
 function illustration(i,color){
   const lines=Array.from({length:38},(_,n)=>{
@@ -109,12 +109,14 @@ function illustration(i,color){
   }).join('')
   return '<div class="art" style="color:'+color+'"><svg viewBox="0 0 360 140" aria-hidden="true" fill="none" stroke="currentColor" opacity=".8">'+lines+'</svg></div>'
 }
+const previews=["https://komaraudaykiran.github.io/NovaCRM/","https://komaraudaykiran.github.io/Employee_Management_System_MP2/","https://komaraudaykiran.github.io/E-commerce-AgriGro-Website-Project/","https://komaraudaykiran.github.io/Batch7_UdayKiranKomara_IT_IncidentAutoTriageTracker/","https://komaraudaykiran.github.io/UdayKiranKomara_.NetFSD_upGrad_B4_Python/","https://komaraudaykiran.github.io/Weather_Forecast_Web_Application/"]
 projects.forEach(([name,stack,path,problem,solution,architecture,notes,color],i)=>{
   const card=document.createElement('article')
   card.className='panel'
-  card.innerHTML=illustration(i,color)+'<small>'+stack+'</small><h3>'+name+'</h3><p>'+problem+'</p><button aria-label="Read case study for '+name+'">Read case study</button>'
+  const demo='<a style="display:inline-block;margin:10px 12px;color:inherit;text-decoration:underline" href="'+previews[i]+'">'+['Try pipeline','Try browser demo','View showcase','Try classifier','Try dashboard','Check weather'][i]+' ↗</a>'
+  card.innerHTML=illustration(i,color)+'<small>'+stack+'</small><h3>'+name+'</h3><p>'+problem+'</p><button aria-label="Read case study for '+name+'">Read case study</button>'+demo
   card.querySelector('button').onclick=()=>{
-    $('#case').innerHTML='<small>'+stack+'</small><h2 id="title">'+name+'</h2><p>'+problem+'</p><pre>'+architecture+'</pre><p>'+solution+'</p><p>'+notes+'</p><a href="'+github+path+'">Explore source on GitHub</a>'
+    $('#case').innerHTML='<small>'+stack+'</small><h2 id="title">'+name+'</h2><p>'+problem+'</p><pre>'+architecture+'</pre><p>'+solution+'</p><p>'+notes+'</p><a href="'+github+path+'">Explore source on GitHub</a>'+demo
     $('dialog').showModal()
   }
   $('#cards').append(card)
