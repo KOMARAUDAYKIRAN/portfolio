@@ -135,3 +135,13 @@ strong{font-size:14px;gap:5px}
 #steps.done button[aria-pressed=true]{border-left-color:var(--purple)}
 #steps.done button:after{content:" ✓"}
 #steps button[aria-pressed=true]{font-weight:600}
+.intro .tag{gap:18px;font-size:.85rem}
+.portrait{width:clamp(82px,8vw,112px);height:auto;border-radius:50%;padding:2px;background:var(--grad);box-shadow:0 0 0 5px var(--bg),0 0 0 6px var(--line)}
+.milestones{margin-top:44px}
+.milestones figure{margin:0;min-width:0}
+.milestones a{display:block;overflow:hidden;border-radius:16px;border:1px solid var(--line);cursor:zoom-in}
+.milestones img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:50% 40%}
+.milestones figcaption{padding:20px 4px 0}
+.milestones h3{margin:10px 0;font-size:1.36rem}
+.milestones p{margin:0;color:var(--muted);line-height:1.65}
+@media(max-width:760px){.intro .tag{font-size:.75rem}.milestones{gap:32px}.milestones img{aspect-ratio:auto}}
