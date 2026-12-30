@@ -92,7 +92,11 @@ const projects=[
  ['AgriGro','Java · Spring Boot · MySQL','E-commerce-AgriGro-Website-Project','An agricultural storefront needs a public catalog and a separate path for administrative operations.','The customer gateway routes storefront requests to Spring Boot. The deployment design keeps admin access separate. An opt-in seed adds eight products to an empty demo catalog.','Storefront → Customer gateway → Spring Boot → MySQL','The sample catalog is for testing. This case study makes no live checkout claim.','#4ce0b0'],
  ['IT Incident Auto-Triage','Python · Regex · HTML','Batch7_UdayKiranKomara_IT_IncidentAutoTriageTracker','A support queue mixes network failures, security reports and application errors.','Regex rules classify JSON incidents by type and severity. An HTML report groups the results and displays mock ServiceNow, Jira and Azure Boards tickets.','JSON → Classifier → Mock tickets → HTML report','Keyword rules are easy to inspect but can miss context. Try the simplified classifier in the playground.','#ffb36f'],
  ['Employee dashboard','JavaScript · Bootstrap · jQuery','UdayKiranKomara_.NetFSD_upGrad_B4_Python/tree/main/Batch7_UdayKiranKomara_EmployeeManagementSystem','An HR team needs to find and update a record without scanning a long list.','The interface combines search, filters and sorting with create, edit and delete actions. Dashboard totals give a summary of the employee list.','Bootstrap views → JavaScript services → Employee records','This training frontend is presented separately from the .NET API.','#6adceb'],
- ['Weather forecast','JavaScript · Open-Meteo','Weather_Forecast_Web_Application','Travelers need a quick comparison of current weather and the next five days.','A city search requests weather data asynchronously. The responsive view separates current temperature, humidity and wind from the daily forecast.','City input → Weather API → Forecast cards','Live readings depend on the external weather provider.','#f494d9']
+ ['Weather forecast','JavaScript · Open-Meteo','Weather_Forecast_Web_Application','Travelers need a quick comparison of current weather and the next five days.','A city search requests weather data asynchronously. The responsive view separates current temperature, humidity and wind from the daily forecast.','City input → Weather API → Forecast cards','Live readings depend on the external weather provider.','#f494d9'],
+["Playto community feed","Python · Django · React","playto-community-feed","How do replies and votes change a community leaderboard?","Like a sample post or add a threaded reply. Each like adds five points to the author’s score.","Post → Vote → Leaderboard","The preview runs in memory and resets on refresh. The Django project is available on GitHub.","#76d8fb"],
+["Credit card fraud detection","Python · Machine learning","Credit-Card-Fraud-Detection","Fraud accounts for only 123 of the 71,202 test cases. Accuracy alone can hide missed cases.","Compare precision, recall and F1 across six runs, with and without SMOTE.","Transactions → Classification → Evaluation","These are saved notebook results. No transaction data is collected.","#bd92ff"],
+["Digital voting machine","Verilog · Digital logic","Digital-Voting-Machine","What happens when a four-bit vote counter reaches its limit?","Select a candidate, step the clock and compare the binary and decimal counts. The sixteenth increment wraps a counter to zero.","Select input → Clock edge → Register","The browser simulation illustrates the Verilog module. The repository includes its test bench.","#63e7b4"],
+["Restaurant menu","HTML · CSS · JavaScript","Whether-","How can diners narrow a menu without scrolling past unrelated dishes?","The category selector filters the menu in place and keeps each dish next to its price in rupees.","Category → Filter → Menu rows","This interactive preview builds on an HTML training exercise. Prices are illustrative.","#ffbc71"]
 ]
 function illustration(i,color){
   const lines=Array.from({length:38},(_,n)=>{
@@ -104,25 +108,31 @@ function illustration(i,color){
       'M26 '+(70+k*1.8)+' H106 L145 '+(70-k*3)+' 183 '+(70+k*3)+' 225 '+(70-k*1.6)+' H334',
       'M'+(62+n*6)+' 115 v-'+(26+(n%8)*5+Math.floor(n/8)*9),
       'M70 108 A110 '+(n*2.6)+' 0 0 1 290 108'
+      , 'M28 70 C100 '+(n*4)+' 260 '+(140-n*4)+' 332 70',
+      'M40 114 Q'+(70+n*5)+' 20 320 '+(110-n*2),
+      'M36 '+(30+n*2)+' H110 V'+(112-n*2)+' H250 V'+(30+n*2)+' H324',
+      'M'+(55+n*4)+' 20 q130 50 0 100'
     ][i]
     return '<path d="'+d+'" />'
   }).join('')
   return '<div class="art" style="color:'+color+'"><svg viewBox="0 0 360 140" aria-hidden="true" fill="none" stroke="currentColor" opacity=".8">'+lines+'</svg></div>'
 }
-const previews=["https://komaraudaykiran.github.io/NovaCRM/","https://komaraudaykiran.github.io/Employee_Management_System_MP2/","https://komaraudaykiran.github.io/E-commerce-AgriGro-Website-Project/","https://komaraudaykiran.github.io/Batch7_UdayKiranKomara_IT_IncidentAutoTriageTracker/","https://komaraudaykiran.github.io/UdayKiranKomara_.NetFSD_upGrad_B4_Python/","https://komaraudaykiran.github.io/Weather_Forecast_Web_Application/"]
+const previews=["https://komaraudaykiran.github.io/NovaCRM/","https://komaraudaykiran.github.io/Employee_Management_System_MP2/","https://komaraudaykiran.github.io/E-commerce-AgriGro-Website-Project/","https://komaraudaykiran.github.io/Batch7_UdayKiranKomara_IT_IncidentAutoTriageTracker/","https://komaraudaykiran.github.io/UdayKiranKomara_.NetFSD_upGrad_B4_Python/","https://komaraudaykiran.github.io/Weather_Forecast_Web_Application/","https://komaraudaykiran.github.io/playto-community-feed/","https://komaraudaykiran.github.io/Credit-Card-Fraud-Detection/","https://komaraudaykiran.github.io/Digital-Voting-Machine/","https://komaraudaykiran.github.io/Whether-/"]
 projects.forEach(([name,stack,path,problem,solution,architecture,notes,color],i)=>{
   const card=document.createElement('article')
   card.className='panel'
-  const demo='<a style="display:inline-block;margin:10px 12px;color:inherit;text-decoration:underline" href="'+previews[i]+'">'+['Try pipeline','Try browser demo','View showcase','Try classifier','Try dashboard','Check weather'][i]+' ↗</a>'
-  card.innerHTML=illustration(i,color)+'<small>'+stack+'</small><h3>'+name+'</h3><p>'+problem+'</p><button aria-label="Read case study for '+name+'">Read case study</button>'+demo
+  const label=['Try pipeline','Browser demo','Showcase','Try classifier','Dashboard','Forecast','Try feed','Compare results','Simulation','Menu'][i]
+  const demo='<a href="'+previews[i]+'">'+label+' ↗</a>'+(i===2?' <a href="https://gateway-production-c1e0e57f.up.railway.app/">Marketplace ↗</a>':'')
+  const links='<div class="project-links">'+demo+'<a href="'+github+path+'" aria-label="GitHub source for '+name+'">GitHub ↗</a></div>'
+  card.innerHTML=illustration(i,color)+'<small>'+stack+'</small><h3>'+name+'</h3><p>'+problem+'</p><button aria-label="Read case study for '+name+'">Read case study</button>'+links
   card.querySelector('button').onclick=()=>{
-    $('#case').innerHTML='<small>'+stack+'</small><h2 id="title">'+name+'</h2><p>'+problem+'</p><pre>'+architecture+'</pre><p>'+solution+'</p><p>'+notes+'</p><a href="'+github+path+'">Explore source on GitHub</a>'+demo
+    $('#case').innerHTML='<small>'+stack+'</small><h2 id="title">'+name+'</h2><p>'+problem+'</p><pre>'+architecture+'</pre><p>'+solution+'</p><p>'+notes+'</p>'+links
     $('dialog').showModal()
   }
   $('#cards').append(card)
 })
-const groups=[[0,1,2,3,4,5],[0],[0,1],[2],[3],[4,5]]
-choices('#filters',['All projects','CRM','.NET','Java','Python','Frontend'],i=>{
+const groups=[projects.map((_,i)=>i),[0],[0,1],[2],[3,6,7],[4,5,6,9],[8]]
+choices('#filters',['All projects','CRM','.NET','Java','Python','Frontend','Verilog'],i=>{
   Array.from($('#cards').children).forEach((card,j)=>card.hidden=!groups[i].includes(j))
 })
 async function recent(){
